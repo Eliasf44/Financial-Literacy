@@ -1,0 +1,24 @@
+# Completed work
+
+## 2026-12-15 — first local feature
+- Captured confirmed requirements, assumptions, project context, task tracking, and future engineering work in separate Markdown files.
+- Created the React/TypeScript planning form and a GET/PUT API with local SQLite persistence through D1 emulation.
+- Added optional household information and all requested financial categories.
+- Added zero-to-four personal accounts per type per partner and removable shared records.
+- Added repeated RESP beneficiaries and one-time loan payments, linked properties, explicit saving, unsaved-state feedback, removal confirmation, undo, and JSON download.
+- Separated field definitions/validation from the interface and the persistence boundary.
+- Added schema versioning and optimistic revision checks; a stale tab cannot silently overwrite a newer save.
+- Kept personal runtime data excluded from source control; server binds to loopback.
+
+## Verification
+- `npm run typecheck`: passed.
+- `npm test`: all 7 data-contract tests passed, covering optional/zero accounts, all category limits, zero versus blank, invalid values, property removal, ownership/ID integrity, and repeated beneficiaries/payments.
+- `npm run test:api`: passed save/read, stale-write conflict, cross-origin denial, account limit, malformed payload, and original-document restoration checks.
+- `npm run build`: passed, including the final responsive currency note and wording polish. Vinext reports an informational route-classification limitation for `/`.
+- Browser: verified desktop form, 390px mobile layout, labelled controls, validation errors, edit/save/reload, four-account cap, removal confirmation/undo, zero-account section, and adding/removing a one-time payment. No browser console errors were observed.
+- Restart: saved plan remained available with revision 4 and its saved timestamp after restarting the server.
+- Temporary test entries were cleared/restored. `.wrangler/`, plan exports, and environment files are ignored by Git.
+- Full screen-reader audit, load testing, and hosted security work are deferred (ENGINEERING.md).
+
+## GitHub
+Created public repository: https://github.com/Eliasf44/Financial-Literacy. Source upload is blocked: GitHub connector create_file returned HTTP 403 (Resource not accessible by integration). No remote source files were created. Source is saved locally for publication when repository write access is available.
