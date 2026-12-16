@@ -25,6 +25,8 @@
 | Money | Exact input text retained; no projections or summation | Decimal or minor-unit arithmetic with explicit currency precision/rounding policy |
 
 ## Operational notes
+Cloud development must use a fresh checkout and synthetic test entries only. Do not copy Windows .wrangler state, exports, credentials, or runtime logs into an environment snapshot. Keep environment access private and the development server bound to loopback. Cloud development does not change the deferred production-security work above. See CLOUD.md for the pending cloud verification procedure.
+
 `npm run dev` persists local D1 state under `.wrangler/`. Back this up before changing binding names, migrations, or runtime configuration. Different dev/production-preview modes can use distinct emulator state paths; use the documented dev command for normal work. JSON downloads are manual copies; automatic import is not implemented yet. Do not upload local database files or plan exports to the public repository.
 
 Tests that temporarily edit the local plan must preserve and restore the original document, use revision checks, and fail safely if another tab changes it.

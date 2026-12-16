@@ -1,6 +1,6 @@
 # Financial Literacy — project context
 
-Read this first when resuming work in another chat. Last updated: 2026-12-15 (America/Toronto).
+Read this first when resuming work in another chat. Last updated: 2026-12-16 (America/Toronto).
 
 ## Purpose
 Build a financial literacy app for people approaching retirement, usable by anyone. The first user is the project owner's father. The current feature only collects, saves, and edits financial information; it makes no projections or financial recommendations.
@@ -35,4 +35,4 @@ Read [TODO.md](docs/TODO.md), [DONE.md](docs/DONE.md), and [UNCERTAINTIES.md](do
 Install: `npm install` (Node 22.13+; development used Node 24). Run: `npm run dev`. Open `http://localhost:5173`. Checks: `npm run typecheck`, `npm test`, `npm run test:api` (requires server), `npm run build`.
 
 ## Repository status
-Public repository created and verified: https://github.com/Eliasf44/Financial-Literacy. Source publication is blocked: the connected GitHub create_file call returned HTTP 403, Resource not accessible by integration. No remote files were created. Git CLI credentials are not configured. The source is prepared as a local Git commit; obtain repository write access through the GitHub connection or authenticated Git, then push main. Do not claim the source is on GitHub yet. See DONE.md for completed verification. The user asked about working while the computer sleeps: Codex Cloud can do that, but no cloud environment or new cloud chat has been requested or created. A future cloud chat should start by reading this file and the docs folder.
+Public repository: https://github.com/Eliasf44/Financial-Literacy. On 2026-12-16, live `git ls-remote origin` verified main at b3547c7720b68ed98131fe4c5e01b3e6bee84551, matching the clean local checkout. Earlier publication-blocker notes are historical. Cloud development is now requested; this setup chat still runs on Windows. Only the default cloud environment has been observed, and no project cloud execution has been verified. See docs/CLOUD.md for setup commands, verification criteria, and the continuation prompt. Cloud development does not authorize public app deployment or transferring household records.

@@ -1,6 +1,8 @@
 # Uncertainties and provisional decisions
 
-Last updated: 2026-12-15. The user explicitly authorized best assumptions. These are changeable product choices, not confirmed financial rules.
+Last updated: 2026-12-16. The user explicitly authorized best assumptions. These are changeable product choices, not confirmed financial rules.
+
+Cloud setup: source commit b3547c7 is verified on GitHub. Project cloud execution remains unverified; the environment listing exposes only Default environment. The current setup chat is local Windows. Use Node 24 provisionally to match prior development; validate Linux installation and D1 emulation in cloud before declaring readiness.
 
 | Topic | Current assumption | What to confirm later |
 | --- | --- | --- |

@@ -1,5 +1,12 @@
 # Completed work
 
+## 2026-12-16 — cloud setup preparation
+- Read all handoff files and inspected actual Git state: clean main at b3547c7; live GitHub main matches it. Earlier GitHub publication blocker is resolved for the source commit.
+- GitHub metadata reports repository push permission; actual publication of new handoff changes is checked separately.
+- Rechecked seven data-contract tests successfully. Tracked filenames exclude database/runtime/export files; a targeted common-secret-pattern scan found no matches (not a comprehensive secret audit).
+- Consulted current official Cloud and Cloud environments documentation; listed accessible environments, finding only Default environment.
+- Prepared docs/CLOUD.md. No cloud execution, dependency installation in cloud, or project environment publication has yet been verified.
+
 ## 2026-12-15 — first local feature
 - Captured confirmed requirements, assumptions, project context, task tracking, and future engineering work in separate Markdown files.
 - Created the React/TypeScript planning form and a GET/PUT API with local SQLite persistence through D1 emulation.

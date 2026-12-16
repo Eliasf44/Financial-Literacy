@@ -3,7 +3,10 @@
 ## Current delivery
 - [x] Complete type, data-contract, API, production-build, and browser checks; record results in DONE.md.
 - [x] Verify desktop/mobile layout, save/edit/reload, add/remove/undo, and account limits.
-- [ ] Resolve GitHub connector HTTP 403 / missing repository write access (or authenticate Git), then publish reviewed source and docs to the created public `Eliasf44/Financial-Literacy` repository.
+- [x] Verify source publication: live GitHub main matches local b3547c7 on 2026-12-16.
+- [ ] Publish the cloud setup handoff updates and verify the remote commit.
+- [ ] Create and publish a Financial Literacy cloud environment; install dependencies and pass checks in an actual cloud workspace (docs/CLOUD.md).
+- [ ] Start a task in the published environment and verify cloud execution before claiming sleep-time operation.
 - [x] Verify personal data and local runtime files are excluded from Git.
 
 ## Next product iteration
