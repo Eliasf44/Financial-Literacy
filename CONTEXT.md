@@ -3,7 +3,7 @@
 Read this first when resuming work in another chat. Last updated: 2026-12-16 (America/Toronto).
 
 ## Purpose
-Build a financial literacy app for people approaching retirement, usable by anyone. The first user is the project owner's father. The current feature only collects, saves, and edits financial information; it makes no projections or financial recommendations.
+Build a financial literacy app for people approaching retirement, usable by anyone. The first user is the project owner's father. The local plan now includes an optional retirement comparison. Read [historical data and methodology](docs/HISTORY.md) for the requested portfolio and base tax calculations. These run locally and independently of account balances. Existing plans can omit the retirement object. The app makes no personalized recommendations.
 
 ## Confirmed by the user
 - Product name: **Financial Literacy**. Create a **public** GitHub repository; the URL-safe name is `Financial-Literacy` under the connected account `Eliasf44`.

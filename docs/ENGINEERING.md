@@ -1,5 +1,11 @@
 # Engineering decisions and deferred work
 
+## Retirement history
+
+The optional retirement field extends the existing JSON plan without a database migration. The same schema checks inputs in the UI and API. Only inputs persist. Derived values use the bundled tables and may change when historical data is corrected. See [HISTORY.md](HISTORY.md) for refresh steps. Calculations use integer cents and basis points for taxes and unrounded weighted rates for portfolio statistics.
+
+Processing is bounded at 35 rows per comparison. No network lookups or household data transfers are needed for calculations. Before multi-user use, version historical snapshots for reproducibility, review benchmark redistribution rights, validate tax results independently, protect taxable income and exports, and profile rendering and concurrent saves under load.
+
 ## Current boundaries
 - `lib/plan.ts`: serializable, schema-versioned plan; stable UUIDs for records and links; blank values preserved as strings.
 - `components/planner.tsx`: form interactions. Field metadata is shared, so revised labels/options need not be reimplemented across cards.

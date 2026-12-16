@@ -1,5 +1,8 @@
 "use client";
 
+import RetirementSection from "./retirement";
+import { ChartNoAxesCombined } from "lucide-react";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { BookOpen, Check, CircleHelp, Download, Home, Landmark, Leaf, Plus, Save, Trash2, Users, Wallet, X } from "lucide-react";
 import { ACCOUNT_LIMIT, accountTypes, createAccount, definitions, planSchema, provinces, removeAccount, type Account, type AccountType, type FieldDefinition, type Owner, type Plan } from "@/lib/plan";
@@ -76,19 +79,23 @@ export default function Planner() {
   const [notice, setNotice] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const dirty = !!plan && JSON.stringify(plan) !== baseline;
+  const hasPlan = plan !== null;
 
-  async function load() {
-    setLoading(true); setError("");
+  async function load(signal?: AbortSignal) {
     try {
-      const response = await fetch("/api/plan", { cache: "no-store" });
+      const response = await fetch("/api/plan", { cache: "no-store", signal });
       const data = await response.json() as { plan: unknown; error?: string; revision: number; updatedAt: string | null };
       if (!response.ok) throw new Error(data.error);
       const parsed = planSchema.parse(data.plan);
       setPlan(parsed); setBaseline(JSON.stringify(parsed)); setRevision(data.revision); setUpdatedAt(data.updatedAt);
-    } catch { setError("Your saved information couldn’t be loaded. Please try again before making changes."); }
-    finally { setLoading(false); }
+    } catch { if (!signal?.aborted) setError("Your saved information couldn’t be loaded. Please try again before making changes."); }
+    finally { if (!signal?.aborted) setLoading(false); }
   }
-  useEffect(() => { void load(); }, []);
+  useEffect(() => {
+    const controller = new AbortController();
+    queueMicrotask(() => { if (!controller.signal.aborted) void load(controller.signal); });
+    return () => controller.abort();
+  }, []);
   useEffect(() => {
     const leave = (event: BeforeUnloadEvent) => { if (dirty) { event.preventDefault(); event.returnValue = ""; } };
     window.addEventListener("beforeunload", leave);
@@ -99,11 +106,11 @@ export default function Planner() {
     else dialog.current?.close();
   }, [removal]);
   useEffect(() => {
-    if (!plan) return;
+    if (!hasPlan) return;
     const observer = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id); }, { rootMargin: "-100px 0px -65% 0px" });
     document.querySelectorAll("section[id]").forEach(section => observer.observe(section));
     return () => observer.disconnect();
-  }, [!!plan]);
+  }, [hasPlan]);
 
   function change(next: Plan) { setPlan(next); setErrors({}); setError(""); setUndo(null); setNotice(""); }
   function updateAccount(account: Account) { if (plan) change({ ...plan, accounts: plan.accounts.map(item => item.id === account.id ? account : item) }); }
@@ -144,7 +151,7 @@ export default function Planner() {
   }
   const status = saving ? "Saving…" : dirty ? "Unsaved changes" : updatedAt ? "All changes saved" : "Ready when you are";
   const saveButton = <button className="button primary" type="submit" form="financial-plan" disabled={!plan || saving || !dirty}><Save size={17} />{saving ? "Saving…" : "Save changes"}</button>;
-  const navLink = (id: string, label: string, Icon?: typeof Users) => <a key={id} href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setActive(id)} aria-current={active === id ? "location" : undefined}>{Icon ? <Icon size={18} /> : <span className="nav-indent" />}{label}{plan && id !== "household" && <span className="nav-count">{plan.accounts.filter(item => item.type === id).length}</span>}</a>;
+  const navLink = (id: string, label: string, Icon?: typeof Users) => <a key={id} href={`#${id}`} className={active === id ? "active" : ""} onClick={() => setActive(id)} aria-current={active === id ? "location" : undefined}>{Icon ? <Icon size={18} /> : <span className="nav-indent" />}{label}{plan && id in definitions && <span className="nav-count">{plan.accounts.filter(item => item.type === id).length}</span>}</a>;
 
   return <div className="app-shell">
     <a className="skip-link" href="#main">Skip to planning form</a>
@@ -153,6 +160,7 @@ export default function Planner() {
       <div className="workspace-label">YOUR FAMILY PLAN</div>
       <nav aria-label="Planning sections">
         {navLink("household", "Your household", Users)}
+        {navLink("retirement", "Retirement simulation", ChartNoAxesCombined)}
         <p className="nav-group-label">SAVINGS & INVESTMENTS</p>
         {(["tfsa", "rrsp", "dpsp", "lira"] as const).map(type => navLink(type, definitions[type].title))}
         <p className="nav-group-label">FAMILY & PROPERTY</p>
@@ -170,7 +178,7 @@ export default function Planner() {
       <main id="main">
         <div className="page-intro"><div><p className="eyebrow">LET’S PUT YOUR PICTURE TOGETHER</p><h1>Planning Assumptions:<br /><span>Savings and Investments</span></h1><p className="intro-copy">Your accounts, your family, your plans. Start with what you know<br className="desktop-break" /> and come back to the rest whenever you’re ready.</p></div><div className="intro-emblem" aria-hidden="true"><Leaf size={49} strokeWidth={1.3} /><span /></div></div>
         <div className="guidance"><CircleHelp size={21} /><p><strong>Make this plan your own.</strong> Every field is optional. Keep the accounts you need, remove the ones you don’t, and add more at any time.</p><span className="currency-tag">All amounts in CAD</span></div>
-        {error && <div className="error-banner" role="alert"><strong>{error}</strong>{!plan && <button type="button" className="button secondary" onClick={() => void load()}>Try again</button>}</div>}
+        {error && <div className="error-banner" role="alert"><strong>{error}</strong>{!plan && <button type="button" className="button secondary" onClick={() => { setLoading(true); setError(""); void load(); }}>Try again</button>}</div>}
         {loading && <div className="loading-state" role="status"><Leaf size={30} /><p>Opening your plan…</p></div>}
         {!loading && plan && <form id="financial-plan" onSubmit={save} noValidate><fieldset className="form-body" disabled={saving}>
           <section id="household" className="plan-section"><div className="section-heading"><div><div className="section-kicker"><Users size={17} /> THE STARTING POINT</div><h2>Your household</h2><p>A few details to make this plan feel like yours.</p></div><span className="optional-badge">All optional</span></div>
@@ -178,6 +186,7 @@ export default function Planner() {
               {([{ key: "name", label: "Name" }, { key: "birthYear", label: "Birth year", kind: "year" }, { key: "retirementAge", label: "Retirement age", kind: "age" }, { key: "province", label: "Province / territory", kind: "select", options: provinces }] as FieldDefinition[]).map(field => <Field key={field.key} field={field} value={plan.people[owner][field.key as keyof Plan["people"]["partner1"]]} path={`people.${owner}.${field.key}`} onChange={value => change({ ...plan, people: { ...plan.people, [owner]: { ...plan.people[owner], [field.key]: value } } })} errors={errors} />)}
             </div></div>)}</div><div className="planning-dates"><div><h4>A point in time</h4><p>Use a common date for your account balances.</p></div><Field field={{ key: "planningYear", label: "Planning start year", kind: "year" }} value={plan.planningYear} path="planningYear" onChange={planningYear => change({ ...plan, planningYear })} errors={errors} /><Field field={{ key: "balanceDate", label: "Balances as of", kind: "date" }} value={plan.balanceDate} path="balanceDate" onChange={balanceDate => change({ ...plan, balanceDate })} errors={errors} /></div></div>
           </section>
+          <RetirementSection value={plan.retirement} change={retirement => change({ ...plan, retirement })} />
           {accountTypes.map(type => {
             const personal = ["tfsa", "rrsp", "dpsp", "lira"].includes(type);
             const owners: Owner[] = personal ? ["partner1", "partner2"] : ["family"];

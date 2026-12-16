@@ -2,6 +2,8 @@
 
 A simple local app for collecting, saving, and editing a household's financial planning assumptions. Designed with retirement planning in mind. All inputs are optional and monetary amounts are in CAD.
 
+Use **Retirement simulation** to compare up to 35 years of Canadian stock and bond returns and inspect Ontario and federal income tax brackets. Try 1991–2025 for a complete example. See [data sources and limitations](docs/HISTORY.md) before interpreting pre-credit estimates.
+
 ## Run locally
 
 Install Node.js 22.13 or newer, then run:

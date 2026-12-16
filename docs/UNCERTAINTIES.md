@@ -1,5 +1,10 @@
 # Uncertainties and provisional decisions
 
+## Retirement comparison
+- Assumed S&P/TSX Composite and FTSE Canada Universe Bond total returns, annual rebalancing and nominal CAD. Confirm whether the user wants other benchmarks, fees or inflation adjustments.
+- Assumed one constant taxable income per individual scenario, using pre-credit brackets and a pre-2000 Ontario approximation. Confirm whether later work should model income by partner and year, credits, premiums and surtaxes. No withdrawals are inferred.
+- Replay applies the same source years to markets and tax law. Confirm whether to allow separate scenarios for each.
+
 Last updated: 2026-12-16. The user explicitly authorized best assumptions. These are changeable product choices, not confirmed financial rules.
 
 Cloud setup: source commit b3547c7 is verified on GitHub. Project cloud execution remains unverified; the environment listing exposes only Default environment. The current setup chat is local Windows. Use Node 24 provisionally to match prior development; validate Linux installation and D1 emulation in cloud before declaring readiness.

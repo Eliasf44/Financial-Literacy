@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./retirement.css";
 
 export const metadata: Metadata = {
   title: "Financial Literacy | Planning Assumptions",

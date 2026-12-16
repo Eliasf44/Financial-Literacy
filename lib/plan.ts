@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { retirementSchema } from "./retirement.ts";
 
 export const ACCOUNT_LIMIT = 4;
 export const provinces = ["Alberta", "British Columbia", "Manitoba", "New Brunswick", "Newfoundland and Labrador", "Northwest Territories", "Nova Scotia", "Nunavut", "Ontario", "Prince Edward Island", "Quebec", "Saskatchewan", "Yukon"];
@@ -27,7 +28,7 @@ const text = z.string().max(300);
 const personSchema = z.object({ name: text, birthYear: text, retirementAge: text, province: text }).strict();
 const paymentSchema = z.object({ id: z.string().uuid(), payoff: z.enum(["", "Yes", "No", "Unsure"]), amount: text, year: text }).strict();
 const accountSchema = z.object({ id: z.string().uuid(), type: z.enum(accountTypes), owner: z.enum(["partner1", "partner2", "family"]), name: text, values: z.record(text), beneficiaries: z.array(z.object({ id: z.string().uuid(), name: text }).strict()).max(30), payments: z.array(paymentSchema).max(100) }).strict();
-export const planSchema = z.object({ schemaVersion: z.literal(1), planningYear: text, balanceDate: text, people: z.object({ partner1: personSchema, partner2: personSchema }).strict(), accounts: z.array(accountSchema).max(48) }).strict().superRefine((plan, ctx) => {
+export const planSchema = z.object({ schemaVersion: z.literal(1), retirement: retirementSchema.optional(), planningYear: text, balanceDate: text, people: z.object({ partner1: personSchema, partner2: personSchema }).strict(), accounts: z.array(accountSchema).max(48) }).strict().superRefine((plan, ctx) => {
   const ids = new Set<string>();
   const counts = new Map<string, number>();
   const issue = (message: string, path: (string | number)[]) => ctx.addIssue({ code: z.ZodIssueCode.custom, message, path });

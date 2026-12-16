@@ -1,5 +1,10 @@
 # Completed work
 
+## 2026-12-16 — Retirement comparison
+- Added optional saved settings for 1–35 years, replay year and annual CAD taxable income. Existing plans load unchanged.
+- Added 1988–2025 annual returns, three rebalanced portfolios, arithmetic and compounded averages, and expandable 1988–2026 tax schedules with optional pre-credit estimates. See [HISTORY.md](HISTORY.md).
+- Twelve unit tests passed, including missing data, zero income, weighted returns, compounding and Ontario’s tax system change.
+
 ## 2026-12-16 — cloud setup preparation
 - Read all handoff files and inspected actual Git state: clean main at b3547c7; live GitHub main matches it. Earlier GitHub publication blocker is resolved for the source commit.
 - GitHub metadata reports repository push permission; actual publication of new handoff changes is checked separately.

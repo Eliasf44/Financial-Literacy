@@ -12,11 +12,16 @@ let changed = false;
 try {
   const plan = structuredClone(original.plan);
   plan.people.partner1.name = "Temporary API test";
+  plan.retirement = { startYear: "2026", years: "35", historyYear: "1991", income: "0" };
   let response = await put(plan, revision);
   assert.equal(response.status, 200);
   changed = true; revision = (await response.json()).revision;
   assert.deepEqual((await get()).plan, plan);
   console.log("PASS: edit, save, and read persisted entries");
+  response = await put({ ...plan, retirement: { ...plan.retirement, years: "36" } }, revision);
+  assert.equal(response.status, 400);
+  assert.equal((await get()).revision, revision);
+  console.log("PASS: simulation limit enforced without changing the plan");
   response = await put(plan, original.revision);
   assert.equal(response.status, 409);
   console.log("PASS: stale saves rejected");
@@ -36,8 +41,12 @@ try {
   console.log("PASS: malformed input rejected");
 } finally {
   if (changed) {
-    const restored = await put(original.plan, revision);
-    assert.equal(restored.status, 200, "Another tab changed the plan; test did not overwrite it. Restore manually if needed.");
+    let restored = await put(original.plan, revision);
+    if (restored.status === 503) {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      restored = await put(original.plan, revision);
+    }
+    assert.equal(restored.status, 200, "Test could not restore the plan at its expected revision. Check the local instance.");
     assert.deepEqual((await get()).plan, original.plan);
     console.log("PASS: original document restored");
   }
