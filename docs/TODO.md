@@ -4,7 +4,8 @@
 - [x] Complete type, data-contract, API, production-build, and browser checks; record results in DONE.md.
 - [x] Verify desktop/mobile layout, save/edit/reload, add/remove/undo, and account limits.
 - [x] Verify source publication: live GitHub main matches local b3547c7 on 2026-12-16.
-- [ ] Publish the cloud setup handoff updates and verify the remote commit.
+- [x] Publish cloud setup handoff updates (81a23e6 pushed successfully).
+- [ ] User: authorize the ChatGPT Codex Connector for only Eliasf44/Financial-Literacy; the cloud repository picker currently returns no match.
 - [ ] Create and publish a Financial Literacy cloud environment; install dependencies and pass checks in an actual cloud workspace (docs/CLOUD.md).
 - [ ] Start a task in the published environment and verify cloud execution before claiming sleep-time operation.
 - [x] Verify personal data and local runtime files are excluded from Git.

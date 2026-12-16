@@ -4,6 +4,8 @@ Last updated: 2026-12-16. The user explicitly authorized best assumptions. These
 
 Cloud setup: source commit b3547c7 is verified on GitHub. Project cloud execution remains unverified; the environment listing exposes only Default environment. The current setup chat is local Windows. Use Node 24 provisionally to match prior development; validate Linux installation and D1 emulation in cloud before declaring readiness.
 
+Confirmed blocker: the cloud repository picker does not list Financial-Literacy. Its Manage GitHub connections flow requests installing/authorizing ChatGPT Codex Connector, separately from working local Git credentials. User participation is needed for this permission grant; limit repository selection to Financial-Literacy. No grant has been submitted.
+
 | Topic | Current assumption | What to confirm later |
 | --- | --- | --- |
 | Technology | React/TypeScript with a local API and SQLite via D1 emulation | Longer-term hosting and stack preferences |

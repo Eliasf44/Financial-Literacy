@@ -6,6 +6,8 @@
 - Rechecked seven data-contract tests successfully. Tracked filenames exclude database/runtime/export files; a targeted common-secret-pattern scan found no matches (not a comprehensive secret audit).
 - Consulted current official Cloud and Cloud environments documentation; listed accessible environments, finding only Default environment.
 - Prepared docs/CLOUD.md. No cloud execution, dependency installation in cloud, or project environment publication has yet been verified.
+- Local typecheck passed. Published handoff commit 81a23e6 via authenticated Git push, confirming actual write access.
+- Opened current Cloud environment settings in the web UI. No saved environments; Financial-Literacy is absent from the cloud repository picker. Manage GitHub connections opened a new ChatGPT Codex Connector installation/authorization page. No permissions were granted by the agent.
 
 ## 2026-12-15 — first local feature
 - Captured confirmed requirements, assumptions, project context, task tracking, and future engineering work in separate Markdown files.

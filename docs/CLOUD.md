@@ -2,6 +2,8 @@
 
 Prepared 2026-12-16. Status: source b3547c7 verified on public GitHub; project cloud execution NOT yet verified. This setup chat runs locally on Windows and cannot continue executing while that computer sleeps.
 
+Setup progress: handoff commit 81a23e6 was pushed successfully. The web cloud repository picker finds no Financial-Literacy repository. Manage GitHub connections opens Install & Authorize ChatGPT Codex Connector for Eliasf44. The user must review this grant, choose Only select repositories and Financial-Literacy, and complete authorization. Then retry environment creation. Existing local Git write access does not establish this separate cloud connection.
+
 ## Create the environment
 
 In ChatGPT/Codex choose Work in > Cloud > Create environment, or Settings > Codex Cloud > Environments > Create environment. Select Eliasf44/Financial-Literacy and Get started. Keep access Only me, permit package-manager downloads, and do not add household records or app credentials. Use Node 24 (minimum supported 22.13).
