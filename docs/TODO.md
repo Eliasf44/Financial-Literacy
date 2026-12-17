@@ -11,6 +11,7 @@
 - [x] Verify personal data and local runtime files are excluded from Git.
 
 ## Next product iteration
+- [x] Place the original leaf on a book in the app logo and browser tab.
 - [x] Add historical portfolio returns and federal and Ontario tax comparison for up to 35 years.
 - [ ] Review benchmark and taxable income assumptions with the household. Check for completed market years and enacted annual schedules when refreshing the data.
 - [ ] Review the first version with the user and their father.

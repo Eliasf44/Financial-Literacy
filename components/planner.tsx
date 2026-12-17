@@ -156,7 +156,7 @@ export default function Planner() {
   return <div className="app-shell">
     <a className="skip-link" href="#main">Skip to planning form</a>
     <aside className="sidebar">
-      <a className="brand" href="#main"><span className="brand-mark"><Leaf size={25} /></span><span>Financial<br /><strong>Literacy</strong></span></a>
+      <a className="brand" href="#main"><span className="brand-mark" aria-hidden="true" /><span>Financial<br /><strong>Literacy</strong></span></a>
       <div className="workspace-label">YOUR FAMILY PLAN</div>
       <nav aria-label="Planning sections">
         {navLink("household", "Your household", Users)}

@@ -38,7 +38,7 @@ Confirmed blocker: the cloud repository picker does not list Financial-Literacy.
 | One-time payments | Repeatable year, manually entered CAD amount, Yes/No/Unsure payoff flag; cap 100 | Whether three entries is a fixed limit; automatic payoff calculation |
 | Validation | Format checks, nonnegative money/ages/years, whole ages/years, ordered year ranges, negative rates permitted | The user explicitly deferred exact validation rules; no contribution/age/tax limits enforced |
 | Empty values | Blank means unknown/not entered, while zero remains explicit zero | Whether an explicit Unknown option is needed |
-| Language and style | English; quiet green/slate palette, large labelled controls, all sections visible | French, branding, theme, guided flow, or section collapsing |
+| Language and style | English; quiet green/slate palette, original leaf on a sage book with a gold bookmark, large labelled controls, all sections visible | French, theme, guided flow, or section collapsing |
 | Export | JSON download contains current entries, including unsaved edits | Import/restore flow and preferred export formats |
 | License | None selected | Whether to apply an open-source license before reuse by others |
 

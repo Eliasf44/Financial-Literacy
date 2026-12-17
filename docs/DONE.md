@@ -1,5 +1,8 @@
 # Completed work
 
+## Financial Literacy logo
+- The header and browser tab share the leaf-on-book artwork in `public/favicon.svg`. Type checking passed. Checked the header in Chromium at 1440, 390 and 320 pixels wide.
+
 ## 2026-12-16 — Retirement comparison
 - Added optional saved settings for 1–35 years, replay year and annual CAD taxable income. Existing plans load unchanged.
 - Added 1988–2025 annual returns, three rebalanced portfolios, arithmetic and compounded averages, and expandable 1988–2026 tax schedules with optional pre-credit estimates. See [HISTORY.md](HISTORY.md).
