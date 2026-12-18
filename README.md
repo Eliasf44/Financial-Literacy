@@ -2,7 +2,7 @@
 
 A simple local app for collecting, saving, and editing a household's financial planning assumptions. Designed with retirement planning in mind. All inputs are optional and monetary amounts are in CAD.
 
-Use **Retirement simulation** to compare up to 35 years of Canadian stock and bond returns and inspect Ontario and federal income tax brackets. Try 1991–2025 for a complete example. See [data sources and limitations](docs/HISTORY.md) before interpreting pre-credit estimates.
+Open **Retirement simulation** and choose a start year and a duration of up to 35 years. **Fixed return** uses your own rate. **Year by year** replays Canadian stocks and bonds. Enter savings at retirement and an annual withdrawal to compare how long savings last. Historical federal and Ontario income tax tables are separate. See [data sources and limitations](docs/HISTORY.md).
 
 ## Run locally
 
@@ -26,7 +26,7 @@ The first start creates a local SQLite database through the D1 emulator. Data pe
 - Explicit saves, unsaved-change feedback, and protection against stale-tab overwrites.
 - Desktop and mobile layouts with all categories visible.
 
-This version records information only. Financial projections and tax/account rules are outside the current scope.
+Savings scenarios use the amounts entered in the simulator. They do not automatically use account balances, deduct taxes or adjust for inflation.
 
 ## Project notes
 

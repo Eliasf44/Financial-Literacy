@@ -11,6 +11,9 @@
 - [x] Verify personal data and local runtime files are excluded from Git.
 
 ## Next product iteration
+- [x] Make upcoming retirement dates the starting point and choose complete history automatically.
+- [x] Replace the 25-year average with a user-entered fixed rate, retain historical replay, and check withdrawals against complete historical periods.
+- [ ] Review the timing of withdrawals, future inflation and the treatment of fees with the household.
 - [x] Place the original leaf on a book in the app logo and browser tab.
 - [x] Add historical portfolio returns and federal and Ontario tax comparison for up to 35 years.
 - [ ] Review benchmark and taxable income assumptions with the household. Check for completed market years and enacted annual schedules when refreshing the data.

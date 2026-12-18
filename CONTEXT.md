@@ -1,6 +1,6 @@
 # Financial Literacy — project context
 
-Read this first when resuming work in another chat. Last updated: 2026-12-16 (America/Toronto).
+Read this first when resuming work in another chat. Last updated December 17, 2026 (America/Toronto).
 
 ## Purpose
 Build a financial literacy app for people approaching retirement, usable by anyone. The first user is the project owner's father. The local plan now includes an optional retirement comparison. Read [historical data and methodology](docs/HISTORY.md) for the requested portfolio and base tax calculations. These run locally and independently of account balances. Existing plans can omit the retirement object. The app makes no personalized recommendations.
@@ -17,6 +17,7 @@ Build a financial literacy app for people approaching retirement, usable by anyo
 - Keep eventual growth in mind, but do not optimize the current app for production throughput or authentication.
 
 ## Current implementation
+- Retirement starts with a date and duration. **Fixed return** uses one user-entered annual rate. **Year by year** replays Canadian stock and bond returns. Both can use optional starting savings and annual withdrawals. These amounts are entered separately from account balances. The sample dates leave the plan untouched until adopted or edited. Historical taxes are separate. See `components/retirement.tsx`, `components/retirement-results.tsx`, `lib/retirement.ts` and `lib/projection.ts`.
 - React + TypeScript form, based on the supplied Vinext/Vite starter and Next-compatible App Router.
 - `components/planner.tsx`: user interface, explicit save, removal confirmation, undo, export.
 - `lib/plan.ts`: versioned data contract, field definitions, factories, shared validation.

@@ -3,7 +3,11 @@
 ## Retirement comparison
 - Assumed S&P/TSX Composite and FTSE Canada Universe Bond total returns, annual rebalancing and nominal CAD. Confirm whether the user wants other benchmarks, fees or inflation adjustments.
 - Assumed one constant taxable income per individual scenario, using pre-credit brackets and a pre-2000 Ontario approximation. Confirm whether later work should model income by partner and year, credits, premiums and surtaxes. No withdrawals are inferred.
-- Replay applies the same source years to markets and tax law. Confirm whether to allow separate scenarios for each.
+- The example opens two years from now for 30 years. It is illustrative and can be changed. Confirm whether a future version should suggest a date from household details instead.
+- A future plan uses the most recent complete market window by default. A fully covered past plan keeps its original calendar years. A change in duration resets the optional history choice.
+- The requested fixed rate is a single nominal portfolio return after fees. Savings at retirement and yearly withdrawals are independent optional CAD inputs. Confirm whether to connect them to account balances, pensions, taxes or inflation later.
+- Withdrawals happen before growth, once each year. The most difficult historical period is the one with the earliest missed withdrawal or, if all are covered, the least money left. The model only uses full periods. Shorter crashes at the start of a longer plan would require separate assumptions.
+- Historical taxes are labelled by their own years. Year by year offers the latest available schedule as an alternative. No future tax is estimated.
 
 Last updated: 2026-12-16. The user explicitly authorized best assumptions. These are changeable product choices, not confirmed financial rules.
 

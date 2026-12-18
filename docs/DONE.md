@@ -1,5 +1,17 @@
 # Completed work
 
+## 2026-12-17 — Fixed returns and historical stress testing
+- Replaced the 25-year average with a user-supplied fixed annual rate. Kept year-by-year Canadian market history, portfolio mixes and separate tax schedules. Older average selections now open the fixed view with no assumed rate.
+- Added optional opening savings and annual withdrawals. Show annual balances, the first shortfall, and the most difficult complete historical period tested for each mix. Results remain illustrative.
+- All 18 unit tests, type checking, lint, production build and disposable API checks passed. Verified compounding, a loss and shortfall, a 2008 replay, switching modes, mobile and desktop layouts, and saving and reopening an isolated plan.
+
+## 2026-12-17 — Planning for an upcoming retirement
+- Added a two-question retirement setup, a clearly marked example, automatic matching to complete historical periods, a keyboard-accessible year slider, and an optional historical override.
+- Added the 25-year average view for all three portfolios. It shows arithmetic and compounded annual returns for 2001–2025. Both views retain the full annual breakdown. Tax comparisons show tax years only and include the latest available schedule.
+- The comparison choice is optional in saved plans. The automatic example, slider and tax table selection can be explored without saving household data.
+- All 15 unit tests, type checking, linting and the production build passed. Verified the API round trip and rejection of invalid comparisons on disposable storage. Limited test retries to a specific Wrangler restart response with the original revision.
+- Checked desktop, 390px and 320px layouts, keyboard navigation, one-year and 35-year periods, manual history, switching views, zero and invalid taxable income, and saving and reopening a test plan.
+
 ## Financial Literacy logo
 - The header and browser tab share the leaf-on-book artwork in `public/favicon.svg`. Type checking passed. Checked the header in Chromium at 1440, 390 and 320 pixels wide.
 

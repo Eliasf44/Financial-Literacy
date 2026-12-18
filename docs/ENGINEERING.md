@@ -2,9 +2,11 @@
 
 ## Retirement history
 
+New scenarios start in `fixed` mode. The optional comparison field accepts `replay` and `fixed`. The old `average25` value maps to `fixed` without inventing a percentage. Older documents without a mode retain replay. The optional fixed rate, opening savings and annual withdrawal are strings validated on client and server. A blank historical override uses a complete period automatically. An unavailable override shows a warning. The year slider, balance table mix and tax table selection are display state only.
+
 The optional retirement field extends the existing JSON plan without a database migration. The same schema checks inputs in the UI and API. Only inputs persist. Derived values use the bundled tables and may change when historical data is corrected. See [HISTORY.md](HISTORY.md) for refresh steps. Calculations use integer cents and basis points for taxes and unrounded weighted rates for portfolio statistics.
 
-Processing is bounded at 35 rows per comparison. No network lookups or household data transfers are needed for calculations. Before multi-user use, version historical snapshots for reproducibility, review benchmark redistribution rights, validate tax results independently, protect taxable income and exports, and profile rendering and concurrent saves under load.
+Cash flows use integer cents, with a growth factor scaled by 100,000 to preserve weighted portfolio precision. The 35-year limit and 38-year dataset bound the historical scan to at most 38 windows for three mixes. No network lookups or household data transfers are needed. Before scaling, profile repeated scans during editing, version history for reproducibility, review benchmark redistribution rights and validate results independently. Protect financial inputs and exports before hosting.
 
 ## Current boundaries
 - `lib/plan.ts`: serializable, schema-versioned plan; stable UUIDs for records and links; blank values preserved as strings.

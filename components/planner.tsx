@@ -130,7 +130,11 @@ export default function Planner() {
     if (!parsed.success) {
       setErrors(Object.fromEntries(parsed.error.issues.map(issue => [issue.path.join("."), issue.message])));
       setError("A few entries need a quick check. Your changes have not been saved yet.");
-      requestAnimationFrame(() => document.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      requestAnimationFrame(() => {
+        const field = document.querySelector<HTMLElement>('[aria-invalid="true"]');
+        field?.closest("details")?.setAttribute("open", "");
+        field?.focus();
+      });
       return;
     }
     setSaving(true); setError(""); setErrors({});
